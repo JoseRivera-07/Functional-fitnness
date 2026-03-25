@@ -1,0 +1,40 @@
+{
+  "admin": {
+    "email": "didier@functionalfitness.com",
+    "password": "123456",
+    "role": "admin",
+    "name": "Didier"
+  },
+  "clients": [
+    {
+      "id": "usr_001",
+      "name": "Laura Gómez",
+      "email": "laura@example.com",
+      "password": "Laura123*",
+      "phone": "3001234567",
+      "birthdate": "1995-04-12",
+      "role": "client",
+      "registeredAt": "2025-01-10",
+      "membership": {
+        "status": "active",
+        "lastPayment": "2025-02-01",
+        "nextPayment": "2025-03-01"
+      }
+    },
+    {
+      "id": "usr_002",
+      "name": "María Torres",
+      "email": "maria@example.com",
+      "password": "Maria123*",
+      "phone": "3109876543",
+      "birthdate": "1990-08-22",
+      "role": "client",
+      "registeredAt": "2025-01-15",
+      "membership": {
+        "status": "active",
+        "lastPayment": "2025-02-01",
+        "nextPayment": "2025-03-01"
+      }
+    }
+  ]
+}
