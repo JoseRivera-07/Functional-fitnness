@@ -1,0 +1,10 @@
+{
+  "name": "functional-fitness",
+  "version": "1.0.0",
+  "description": "Plataforma de gestión de membresías — Functional Fitness",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . --listen 3000 --no-clipboard",
+    "start": "npx serve . --listen 3000"
+  }
+}

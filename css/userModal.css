@@ -1,0 +1,397 @@
+/* =============================================
+   userModal.css — Modal de Detalle de Usuaria
+   Functional Fitness Design System
+   Se carga junto con la vista que lo invoca
+   ============================================= */
+
+/* ── Backdrop ── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: backdrop-enter 0.25s ease forwards;
+}
+
+@keyframes backdrop-enter {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes backdrop-exit {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* ── Card ── */
+.modal-card {
+  width: 90%;
+  height: 800px;
+  max-width: 420px;
+  background: var(--modal-surface);
+  overflow: hidden;
+  border-radius: 40px;
+  box-shadow: 0 32px 64px -12px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--modal-border);
+  animation: modal-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  position: relative;
+}
+
+@keyframes modal-enter {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0); }
+}
+
+@keyframes modal-exit {
+  from { opacity: 1; transform: scale(1)    translateY(0); }
+  to   { opacity: 0; transform: scale(0.95) translateY(8px); }
+}
+
+/* ── Banner superior ── */
+.modal-card__banner {
+  position: relative;
+  height: 128px;
+  background: linear-gradient(135deg, #742fe5 0%, #681ad9 100%);
+  flex-shrink: 0;
+}
+
+/* ── Botón cerrar ── */
+.modal-card__close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.15);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background var(--transition);
+  z-index: 1;
+}
+
+.modal-card__close:hover {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+/* ── Cuerpo ── */
+.modal-card__body {
+  padding: 0 32px 40px;
+  margin-top: -64px; /* Solapamiento con el banner */
+}
+
+/* ── Perfil (avatar + nombre) ── */
+.modal-card__profile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 4px;
+  margin-bottom: 32px;
+}
+
+.modal-card__avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.modal-card__avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, var(--color-accent) 0%, #681ad9 100%);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 8px solid var(--modal-surface);
+  box-shadow: 0 8px 32px rgba(116, 47, 229, 0.3);
+  letter-spacing: -0.02em;
+}
+
+/* ── Dot de estado (sobre el avatar) ── */
+.modal-card__status-dot {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 4px solid var(--modal-surface);
+  display: block;
+}
+
+.modal__status-dot--green,
+.modal-card__status-dot.modal__status-dot--green {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+.modal__status-dot--red,
+.modal-card__status-dot.modal__status-dot--red {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.5);
+}
+
+/* ── Nombre y ID ── */
+.modal-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.875rem;
+  color: var(--modal-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.modal-card__member-id {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-accent);
+  letter-spacing: 0.03em;
+  margin-top: 4px;
+}
+
+/* ── Lista de info cards ── */
+.modal-card__info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+/* ── Info item (email, teléfono, etc.) ── */
+.modal-card__info-item {
+  background: var(--modal-item-bg);
+  border: 1px solid var(--modal-item-border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.modal-card__info-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.modal-card__info-icon .material-symbols-outlined {
+  font-size: 1.25rem;
+}
+
+.modal-card__info-icon--primary {
+  background: rgba(116, 47, 229, 0.1);
+  color: var(--color-accent);
+}
+
+.modal-card__info-icon--secondary {
+  background: rgba(236, 183, 216, 0.15);
+  color: #7d516e;
+}
+
+[data-theme="dark"] .modal-card__info-icon--secondary {
+  background: rgba(251, 196, 230, 0.1);
+  color: #fbc4e6;
+}
+
+.modal-card__info-icon--tertiary {
+  background: rgba(125, 81, 110, 0.1);
+  color: #7d516e;
+}
+
+.modal-card__info-label {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--modal-text-secondary);
+  margin-bottom: 2px;
+}
+
+.modal-card__info-value {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--modal-text-primary);
+  line-height: 1.3;
+}
+
+.modal-card__info-value--danger {
+  color: #ef4444;
+  font-style: italic;
+}
+
+/* ── Card de estado de pago ── */
+.modal-card__status-card {
+  background: var(--modal-item-bg);
+  border: 1px solid var(--modal-item-border);
+  border-radius: 16px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.modal-card__status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: center;
+}
+
+.modal-card__status-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.125rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ── Botones de acción ── */
+.modal-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.modal-card__action-btn {
+  padding: 16px;
+  border-radius: 12px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition),
+    opacity var(--transition);
+}
+
+.modal-card__action-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Activar */
+.modal-card__action-btn--activate {
+  background: rgba(34, 197, 94, 0.06);
+  color: #16a34a;
+  border-color: rgba(34, 197, 94, 0.3);
+  box-shadow: 0 0 20px rgba(34, 197, 94, 0.1);
+}
+
+.modal-card__action-btn--activate:hover:not(:disabled) {
+  background: rgba(34, 197, 94, 0.12);
+  box-shadow: 0 0 24px rgba(34, 197, 94, 0.2);
+}
+
+[data-theme="dark"] .modal-card__action-btn--activate {
+  color: #4ade80;
+  border-color: rgba(74, 222, 128, 0.3);
+  box-shadow: 0 0 20px rgba(74, 222, 128, 0.12);
+}
+
+/* Inactivar */
+.modal-card__action-btn--inactivate {
+  background: rgba(239, 68, 68, 0.05);
+  color: #dc2626;
+  border-color: rgba(239, 68, 68, 0.3);
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.08);
+}
+
+.modal-card__action-btn--inactivate:hover:not(:disabled) {
+  background: rgba(239, 68, 68, 0.1);
+  box-shadow: 0 0 24px rgba(239, 68, 68, 0.18);
+}
+
+[data-theme="dark"] .modal-card__action-btn--inactivate {
+  color: #f87171;
+  border-color: rgba(248, 113, 113, 0.3);
+  box-shadow: 0 0 20px rgba(248, 113, 113, 0.1);
+}
+
+/* Estado deshabilitado */
+.modal-card__action-btn--disabled,
+.modal-card__action-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* =============================================
+   TOKENS DE TEMA PARA EL MODAL
+   ============================================= */
+:root {
+  --modal-surface:       #ffffff;
+  --modal-border:        rgba(255, 255, 255, 0.15);
+  --modal-item-bg:       #f9f9f9;
+  --modal-item-border:   rgba(230, 233, 233, 0.6);
+  --modal-text-primary:  #2f3334;
+  --modal-text-secondary:#5b6061;
+}
+
+[data-theme="dark"] {
+  --modal-surface:       #0d0b18;
+  --modal-border:        rgba(255, 255, 255, 0.06);
+  --modal-item-bg:       rgba(255, 255, 255, 0.03);
+  --modal-item-border:   rgba(255, 255, 255, 0.06);
+  --modal-text-primary:  #f3f4f6;
+  --modal-text-secondary:#6b7280;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 480px) {
+  .modal-card {
+    border-radius: 28px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  .modal-card__body {
+    padding: 0 20px 32px;
+  }
+
+  .modal-card__avatar {
+    width: 100px;
+    height: 100px;
+    font-size: 2rem;
+    border-width: 6px;
+  }
+
+  .modal-card__name {
+    font-size: 1.5rem;
+  }
+
+  .modal-card__actions {
+    grid-template-columns: 1fr;
+  }
+}

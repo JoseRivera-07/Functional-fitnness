@@ -35,6 +35,53 @@
         "lastPayment": "2025-02-01",
         "nextPayment": "2025-03-01"
       }
+    },
+    {
+      "id": "usr_003",
+      "name": "Karen Gómez",
+      "email": "karen@example.com",
+      "password": "Karen123*",
+      "phone": "3109876543",
+      "birthdate": "1990-08-22",
+      "role": "client",
+      "registeredAt": "2025-01-15",
+      "membership": {
+        "status": "active",
+        "lastPayment": "2025-02-01",
+        "nextPayment": "2025-03-01"
+      }
+    },
+    {
+      "id": "usr_004",
+      "name": "Sofía Martínez",
+      "email": "sofia@example.com",
+      "password": "Sofia123*",
+      "phone": "3109876543",
+      "birthdate": "1990-08-22",
+      "role": "client",
+      "registeredAt": "2025-01-15",
+      "membership": {
+        "status": "active",
+        "lastPayment": "2025-02-01",
+        "nextPayment": "2025-03-01"
+      }
+    },
+    {
+      "id": "usr_005",
+      "name": "Valentina Rodríguez",
+      "email": "valentina@example.com",
+      "password": "Valentina123*",
+      "phone": "3109876543",
+      "birthdate": "1990-08-22",
+      "role": "client",
+      "registeredAt": "2025-01-15",
+      "membership": {
+        "status": "active",
+        "lastPayment": "2025-02-01",
+        "nextPayment": "2025-03-01"
+      }
     }
+
+
   ]
 }

@@ -3,23 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Functional Fitness — Plataforma de gestión de membresías para gimnasio" />
+  <meta name="description" content="Functional Fitness — Plataforma de gestión de membresías" />
   <title>Functional Fitness</title>
 
-  <!-- Favicon (inline SVG data URI) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236B21E8'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='14'%3EFF%3C/text%3E%3C/svg%3E" />
+  <!-- Favicon inline SVG -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23742fe5'/%3E%3Ctext x='50%25' y='55%25' text-anchor='middle' dominant-baseline='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='14'%3EFF%3C/text%3E%3C/svg%3E" />
 
-  <!-- Estilos globales -->
+  <!-- Google Fonts — cargadas una sola vez para todas las vistas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Material Symbols — iconografía usada en todas las vistas del admin -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+    rel="stylesheet"
+  />
+
+  <!-- CSS base — variables globales, reset, dark mode token base -->
   <link rel="stylesheet" href="css/global.css" />
-  <!-- Estilos del login (se cargan siempre; solo aplican cuando la vista está activa) -->
+
+  <!--
+    Los CSS de cada vista (login.css, admin.css, users.css, userModal.css)
+    los inyecta el router dinámicamente según la ruta activa.
+    No se precargan todos aquí para evitar flash de estilos no usados.
+
+    Excepción: login.css se precarga porque es la ruta inicial más común.
+  -->
   <link rel="stylesheet" href="css/login.css" />
 </head>
 <body>
 
   <!-- Contenedor principal de la SPA -->
-  <div id="app" role="main"></div>
+  <div id="app" role="main" aria-live="polite"></div>
 
-  <!-- Entry point JavaScript (type module para ES imports) -->
+  <!-- Entry point — type="module" habilita ES imports en el navegador -->
   <script type="module" src="js/app.js"></script>
 
 </body>

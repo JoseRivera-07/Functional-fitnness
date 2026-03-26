@@ -405,7 +405,7 @@ function getLoginHTML() {
 
         <!-- Footer -->
         <footer class="login-footer">
-          <span>© 2024 Functional Fitness. Tu progreso, bajo control.</span>
+          <span>© 2026 Functional Fitness. Tu progreso, bajo control. (Slogan demo)</span>
           <a href="#/privacy">Privacidad</a>
           <a href="#/support">Soporte</a>
         </footer>
